@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>お絵描きリレーバトル</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+  <main class="app-container">
+    
+    <!-- ① 設定画面 -->
+    <section id="setup-screen" class="screen active">
+      <p class="subtitle">制限時間30秒！絵でつなぐ伝言ゲーム</p>
+      <h1>🎨 お絵描きリレー</h1>
+
+      <div class="card">
+        <h3>自分の号車を選ぼう</h3>
+        <div class="grid-4" id="team-group">
+          <button type="button" class="choice-btn selected" data-val="1">1号車</button>
+          <button type="button" class="choice-btn" data-val="2">2号車</button>
+          <button type="button" class="choice-btn" data-val="3">3号車</button>
+          <button type="button" class="choice-btn" data-val="4">4号車</button>
+        </div>
+
+        <h3>自分の順番を選ぼう</h3>
+        <div class="grid-4" id="turn-group">
+          <button type="button" class="choice-btn selected" data-val="1">1番目</button>
+          <button type="button" class="choice-btn" data-val="2">2番目</button>
+          <button type="button" class="choice-btn" data-val="3">3番目</button>
+          <button type="button" class="choice-btn" data-val="4">4番目</button>
+          <button type="button" class="choice-btn" data-val="5">5番目</button>
+          <button type="button" class="choice-btn" data-val="6">6番目</button>
+          <button type="button" class="choice-btn" data-val="7">7番目</button>
+          <button type="button" class="choice-btn" data-val="8">8番目</button>
+        </div>
+
+        <button id="join-btn" class="btn-primary">準備OK！スタート</button>
+      </div>
+    </section>
+
+    <!-- ② 待機画面 -->
+    <section id="wait-screen" class="screen">
+      <h2 id="wait-info">1号車・2番目</h2>
+      <div class="card">
+        <div class="loader">⏳</div>
+        <p class="big-text">前の人が描いています...</p>
+        <p>順番が来たら自動で切り替わるよ！</p>
+      </div>
+    </section>
+
+    <!-- ③ 前の人の絵を見る画面（5秒） -->
+    <section id="watch-screen" class="screen">
+      <div class="timer-badge" id="watch-timer">あと 5 秒</div>
+      <h2>👀 絵を覚えろ！</h2>
+      <img id="prev-img" src="" alt="前の人の絵">
+    </section>
+
+    <!-- ④ お絵描き画面（30秒） -->
+    <section id="draw-screen" class="screen">
+      <div class="top-bar">
+        <div class="timer-badge" id="draw-timer">残り 30 秒</div>
+        <p id="draw-guide">絵を描こう！</p>
+      </div>
+
+      <canvas id="canvas" width="320" height="320"></canvas>
+
+      <div class="toolbar">
+        <button class="color-dot active" style="background:#1e293b;" data-color="#1e293b"></button>
+        <button class="color-dot" style="background:#ef4444;" data-color="#ef4444"></button>
+        <button class="color-dot" style="background:#3b82f6;" data-color="#3b82f6"></button>
+        <button class="color-dot" style="background:#22c55e;" data-color="#22c55e"></button>
+        <button class="color-dot" style="background:#eab308;" data-color="#eab308"></button>
+        <button id="clear-btn" class="btn-danger">消す</button>
+      </div>
+
+      <button id="send-btn" class="btn-primary">描き終わった！（送信）</button>
+    </section>
+
+    <!-- ⑤ 完了画面 -->
+    <section id="done-screen" class="screen">
+      <h1>🎉 送信完了！</h1>
+      <div class="card">
+        <p class="big-text">次の人にバトンを渡したよ！</p>
+        <p>みんなが終わるまで静かに待っていよう🤫</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
