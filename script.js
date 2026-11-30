@@ -1,6 +1,6 @@
 // ★自分のSupabase情報を入れる★
-const SUPABASE_URL = 'https://supabase.co';
-const SUPABASE_KEY = 'ここにPublishable keyを貼る';
+const SUPABASE_URL = 'https://wzhzrprggbepbcxodxll.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_LCFdH9tXvFOfn-4sti9Qrw_16n6OP7T';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let myTeam = 1;
